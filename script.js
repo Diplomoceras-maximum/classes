@@ -95,3 +95,47 @@ function makeClass(phrase) {
 let User = makeClass("Hello");
 
 new User().sayHi(); // Hello
+
+// ##################################################
+// Getters/Setters
+// ##################################################
+
+// Just like object literals, classes can include getters/setters, computer properties, etc
+
+// Example:
+
+class User {
+  constructor(name) {
+    // invokes the setter
+    this.name = name;
+  }
+
+  get name() {
+    return this._name;
+  }
+
+  set name(value) {
+    if (value.length < 4) {
+      alert("Name is too short.");
+      return;
+    }
+    this._name = value;
+  }
+}
+
+let user2 = new User("John");
+alert(user2.name); // John
+
+user2 = new User(""); // Name is too short.
+
+/* ##### Computed Names [ ... ] ##### */
+
+// Example:
+
+class User {
+  ["say" + "Hi"]() {
+    alert("Hello");
+  }
+}
+
+new User().sayHi();
