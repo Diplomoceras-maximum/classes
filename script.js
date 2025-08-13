@@ -41,7 +41,9 @@ user.sayHi();
 // 2. The constructor runs with the given argument and assigns it to this.name
 // 3. Then object methods can be called using, such as user.sayHi()
 
-/* ##### What is a class? ##### */
+// ##################################################
+// What is a class?
+// ##################################################
 
 // In JavaScript, a class is a kind of function, example:
 
@@ -62,7 +64,9 @@ alert(typeof User); // function
 // 2. Stores class methods, such as sayHi, in User.prototype
 // 3. After new User object is created, when the method is called, it's taken from the prototype, so the object has access to class methods
 
-/* ##### Class Expression ##### */
+// ##################################################
+// Class Expressions
+// ##################################################
 
 // Classes just like functions, can be defined inside another expression, example:
 
