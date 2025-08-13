@@ -40,3 +40,54 @@ user.sayHi();
 // 1. A new object is created
 // 2. The constructor runs with the given argument and assigns it to this.name
 // 3. Then object methods can be called using, such as user.sayHi()
+
+/* ##### What is a class? ##### */
+
+// In JavaScript, a class is a kind of function, example:
+
+class User {
+  constructor(name) {
+    this.name = name;
+  }
+  sayHi() {
+    alert(this.name);
+  }
+}
+
+// proof: User is a function
+alert(typeof User); // function
+
+// What class User { ... } construct does is:
+// 1. Creates a function named User, that becomes the result of the class declaration. The function code is taken from the constructor method
+// 2. Stores class methods, such as sayHi, in User.prototype
+// 3. After new User object is created, when the method is called, it's taken from the prototype, so the object has access to class methods
+
+/* ##### Class Expression ##### */
+
+// Classes just like functions, can be defined inside another expression, example:
+
+let User = class {
+  sayHi() {
+    alert("Hello");
+  }
+};
+
+// If a class expression has a name, it is visible inside the class only
+new User().sayHi(); // works, shows MyClass definition
+alert(MyClass); // error, MyClass name isn't visible outside of the class
+
+// Classes can also be made dynamically, for example:
+
+function makeClass(phrase) {
+  // declare a class and return it
+  return class {
+    sayHi() {
+      alert(phrase);
+    }
+  };
+}
+
+// Create a new class
+let User = makeClass("Hello");
+
+new User().sayHi(); // Hello
