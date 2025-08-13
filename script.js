@@ -139,3 +139,76 @@ class User {
 }
 
 new User().sayHi();
+
+// ##################################################
+// Class fields
+// ##################################################
+
+// "Class fields" is a syntax that allows any properties to be added, for example:
+
+class User {
+  name = "John";
+
+  sayHi() {
+    alert(`Hello, ${this.name}!`);
+  }
+}
+
+new User().sayHi(); // Hello, John!
+
+// 1. They are declared with an " = "
+// 2. The difference is that they are set on individual objects, not User.prototype
+alert(User.prototype.name); // undefined
+
+// Another example:
+
+class User {
+  name = prompt("Name, please?", "John");
+}
+
+let user3 = new User();
+alert(user3.name); // John
+
+/* ##### Making bound methods with class fields ##### */
+
+// JavaScript has a dynamic "this", it depends on the context of the call
+// If an object method is passed around and called in another context, "this" wont be a reference to its object any more
+
+// Example:
+
+class Button {
+  constructor(value) {
+    this.value = value;
+  }
+
+  click() {
+    alert(this.value);
+  }
+}
+
+let button = new Button("hello");
+setTimeout(button.click, 1000); // undefined
+
+// This is because "this" gets "lost"
+// There are two ways to fix this:
+// 1. pass a wrapper-function, such as setTimeout (() => button.click(), 1000)
+// 2. Bind the method to object
+
+// Class fields provide another way to do this, example:
+
+class Button {
+  constructor(value) {
+    this.value = value;
+  }
+  click = () => {
+    alert(this.value);
+  };
+}
+
+let button2 = new Button("hello");
+
+setTimeout(button2.click, 1000); // hello
+
+// The class field "click = () => { ... }" is created on a per-object basis, there is a seperate function for each Button object, with "this" inside it referencing that object
+// button.click can be passed around anywhere and the value of "this" will always be correct
+// This is very useful for event listeners
