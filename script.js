@@ -248,3 +248,27 @@ document.getElementById("demo").innerHTML = mycar.show(); // I have a Ford, it i
 // Summary:
 // 1. The super() method refers to the parent class
 // 2. By calling the super() method in the constructor method, it calls the parent's constructor method and gets access to the parent's properties and methods
+
+// ##################################################
+// Private elements
+// ##################################################
+
+// Private elements are counterparts of regular class elements by instead are declared with a has "#" prefix before
+// Private elements cannot be referenced outside of the class
+
+/* Syntax:
+
+#privateVariable;
+
+#privateVariableWithInitialiser = 12;
+
+#privateMethod() {
+  //
+}
+
+*/
+
+// Additionally:
+// 1. All private elements declared within a class must be unique (getters/setters are an exception)
+// 2. The private element declared cannot be a constructor
+// 3. Private elements cannot be accessed outside of the class and will throw syntax errors
