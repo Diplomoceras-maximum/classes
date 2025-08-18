@@ -272,3 +272,44 @@ document.getElementById("demo").innerHTML = mycar.show(); // I have a Ford, it i
 // 1. All private elements declared within a class must be unique (getters/setters are an exception)
 // 2. The private element declared cannot be a constructor
 // 3. Private elements cannot be accessed outside of the class and will throw syntax errors
+
+// ##################################################
+// Static keyword
+// ##################################################
+
+// The "static" keyword defines a static method or field for a class
+// Static properties cannot be directly access on instances of the class, instead they are accessed on the class itself
+// Static methods are often used as utility functions, such as functions to create or clone objects, whereas static properties are useful for caches, fixed-configuration, or any other data you dont need to be replicated across instances
+
+// Example:
+
+class ClassWithStaticMethod {
+  static staticProperty = "someValue";
+  static staticMethod() {
+    return "static method has been called.";
+  }
+  static {
+    console.log("Class static initialization block called");
+  }
+}
+
+console.log(ClassWithStaticMethod.staticProperty);
+// Expected output: "someValue"
+console.log(ClassWithStaticMethod.staticMethod());
+// Expected output: "static method has been called."
+
+/* Syntax:
+
+class ClassWithStatic {
+  static staticField;
+  static staticFieldWithInitializer = value;
+  static staticMethod() {
+    // …
+  }
+}
+
+*/
+
+// Additionally:
+// 1. The name of static property cannot be "prototype"
+// 2. The name of a class field cannot be "constructor"
